@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chief Alltechs Ventures - IT Infrastructure & Solutions</title>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        /* Base Sticky Footer & Page Layout */
+        html, body { 
+            height: 100%; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body { 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        main { flex: 1; }
+        footer { margin-top: auto; }
+        .hidden { display: none !important; }
+
+        /* Announcement Ticker - FIXED VISIBILITY */
+        .scroll-container {
+            background: #001f3f;
+            color: #ffcc00;
+            padding: 12px 0; /* Slightly thicker for better visibility */
+            overflow: hidden;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 1em;
+            position: relative;
+            z-index: 10;
+            margin-top: 70px; /* Pushes the banner down below the fixed navbar */
+            border-bottom: 2px solid #0056b3;
+        }
+        .scroll-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll-left 25s linear infinite;
+        }
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 31, 63, 0.92), rgba(0, 86, 179, 0.88)), radial-gradient(circle at center, #002b5b 0%, #001220 100%);
+            color: white;
+            padding: 90px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero h1 { font-size: 2.8em; margin-bottom: 10px; }
+        .hero-tagline { font-size: 1.4em; color: #ffcc00; font-weight: bold; margin-bottom: 15px; }
+        .hero-subtitle { font-size: 1.1em; color: #e0e0e0; margin-bottom: 25px; }
+        .btn-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #0056b3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { background: #003d80; }
+        .btn-secondary { background: #28a745; }
+        .btn-secondary:hover { background: #1e7e34; }
+
+        /* Section Wrappers */
+        .section-container {
+            max-width: 1150px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2em;
+            color: #001f3f;
+            margin-bottom: 10px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        /* Key Metrics / Highlights Bar */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .stat-card {
+            background: #fff;
+            padding: 25px 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-bottom: 4px solid #0056b3;
+        }
+        .stat-card h3 { font-size: 2em; color: #0056b3; margin: 0; }
+        .stat-card p { margin: 5px 0 0 0; color: #555; font-weight: 500; }
+
+        /* Services Grid Preview */
+        .services-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .service-box {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .service-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .service-box h3 { color: #0056b3; margin-top: 0; }
+
+        /* Team Cards & Modals */
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+        .member-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            border: 1px solid #eee;
+        }
+        .member-photo {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 15px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #0056b3;
+            transition: transform 0.3s ease;
+        }
+        .member-photo:hover { transform: scale(1.05); }
+        .member-photo img { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* Modal Window Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.65);
+            backdrop-filter: blur(3px);
+            overflow: auto;
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 650px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            position: relative;
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+        }
+        .close:hover { color: #000; }
+        .cv-header { display: flex; align-items: center; gap: 20px; }
+        .cv-img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #0056b3; }
+        .cv-section { background: #f8f9fa; padding: 12px 15px; border-radius: 6px; margin-bottom: 15px; line-height: 1.6; }
+
+        /* Banner CTA */
+        .cta-banner {
+            background: linear-gradient(135deg, #001f3f, #003d80);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">Chief Alltechs Ventures</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            
+            <li class="guest-only"><a href="login.html">Login / Register</a></li>
+            
+            <li class="auth-required hidden"><a href="admin-dashboard.html">Admin</a></li>
+            <li class="auth-required hidden"><a href="member-dashboard.html">My Profile</a></li>
+            <li class="auth-required hidden"><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Announcement Scrolling Ticker -->
+    <div class="scroll-container">
+        <div class="scroll-text">
+            Welcome to Chief Alltechs Ventures &bull; Enterprise IT Infrastructure &bull; Network Architecture &bull; System Administration &bull; Cyber Security Defense &bull; 24/7 IT Support
+        </div>
+    </div>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="hero">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 8vw; font-weight: 900; color: rgba(255, 255, 255, 0.03); white-space: nowrap; pointer-events: none; user-select: none;">
+                CHIEF ALLTECHS
+            </div>
+            <div style="position: relative; z-index: 2;">
+                <h1>Chief Alltechs Ventures</h1>
+                <p class="hero-tagline">Empowering Businesses with Scalable IT Infrastructure</p>
+                <p class="hero-subtitle">Enterprise Networks &bull; System Engineering &bull; Proactive Cyber Security &bull; Hardware Integration</p>
+                <div class="btn-group">
+                    <a href="services.html" class="btn">Explore Our Services</a>
+                    <a href="contact.html" class="btn btn-secondary">Get Free IT Audit</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Company Key Metrics Bar -->
+        <div class="section-container" style="margin-top: -30px; position: relative; z-index: 5;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>99.9%</h3>
+                    <p>Network Uptime Guaranteed</p>
+                </div>
+                <div class="stat-card">
+                    <h3>150+</h3>
+                    <p>Enterprise Deployments</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24/7</h3>
+                    <p>Monitored System Support</p>
+                </div>
+                <div class="stat-card">
+                    <h3>100%</h3>
+                    <p>Client Satisfaction</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Company Overview Section -->
+        <section class="section-container">
+            <h2 class="section-title">Welcome to Chief Alltechs Ventures</h2>
+            <p class="section-subtitle">Delivering high-performance IT solutions that power corporate and academic institutions.</p>
+            <div style="background: #fff; padding: 35px; border-radius: 8px; border: 1px solid #e0e0e0; line-height: 1.8; color: #444;">
+                <p style="margin-top: 0; font-size: 1.05em;">At <strong>Chief Alltechs Ventures</strong>, we design, build, and maintain mission-critical technology infrastructure for modern organizations. Whether you require bulletproof wireless networks, enterprise server setups, continuous threat auditing, or turnkey hardware deployment, our dedicated engineering team delivers high availability with zero disruption to your core operations.</p>
+            </div>
+        </section>
+
+        <!-- 4. Featured IT Services Preview Grid -->
+        <section class="section-container">
+            <h2 class="section-title">Core IT Capabilities</h2>
+            <p class="section-subtitle">Tailored technical services crafted to support high-demand environments</p>
+            
+            <div class="services-preview-grid">
+                <div class="service-box">
+                    <h3>🌐 Network Administration</h3>
+                    <p>High-density Wi-Fi 6, campus LAN/WAN routing, VLAN isolation, Cisco & MikroTik architecture, and VPN connectivity.</p>
+                </div>
+                <div class="service-box">
+                    <h3>🖥️ System Administration</h3>
+                    <p>Windows & Linux Server management, Active Directory domain services, user privilege controls, and cloud backups.</p>
+                </div>
+                <div class="service-box">
+                    <h3>🛡️ Cyber Security</h3>
+                    <p>Vulnerability testing, firewall policy enforcement, endpoint malware defense, and real-time network threat monitoring.</p>
+                </div>
+                <div class="service-box">
+                    <h3>💡 Strategic IT Consulting</h3>
+                    <p>Technology roadmapping, IT budget auditing, software licensing compliance, and infrastructure modernization.</p>
+                </div>
+                <div class="service-box">
+                    <h3>📹 Physical & Hardware Setup</h3>
+                    <p>4K CCTV security monitoring, biometric access control, server rack cabling, and hardware maintenance.</p>
+                </div>
+                <div class="service-box">
+                    <h3>💻 Enterprise Hardware Supply</h3>
+                    <p>Official procurement and supply of commercial laptops (Dell, HP, Lenovo), switches, routers, and enterprise servers.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="services.html" class="btn">View Detailed Service Catalog &rarr;</a>
+            </div>
+        </section>
+
+        <!-- 5. Team Members Section (With Interactive CV Popups) -->
+        <section class="section-container">
+            <h2 class="section-title">Leadership & Systems Engineering Team</h2>
+            <p class="section-subtitle">Click on any team member's photo to view their interactive CV and credentials</p>
+            
+            <div class="member-grid">
+                <!-- Member 001 -->
+                <div class="member-card" data-member-id="001">
+                    <div class="member-photo" onclick="showPopup('cv-001')" style="cursor: pointer;" title="Click to view interactive CV">
+                        <img src="images/member1.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 24 24\' fill=\'%23cccccc\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'" alt="Ebenezer Nana Annan">
+                    </div>
+                    <h3 style="margin: 5px 0; color: #001f3f;">Ebenezer Nana Annan</h3>
+                    <p style="margin: 0; color: #666; font-size: 0.9em; font-weight: bold;">ID: 001</p>
+                    <p style="margin: 5px 0 0 0; color: #0056b3;">Network Administrator</p>
+                </div>
+
+                <!-- Member 002 -->
+                <div class="member-card" data-member-id="002">
+                    <div class="member-photo" onclick="showPopup('cv-002')" style="cursor: pointer;" title="Click to view interactive CV">
+                        <img src="images/member2.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 24 24\' fill=\'%23cccccc\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'" alt="Okyere-Darko Addai">
+                    </div>
+                    <h3 style="margin: 5px 0; color: #001f3f;">Okyere-Darko Addai</h3>
+                    <p style="margin: 0; color: #666; font-size: 0.9em; font-weight: bold;">ID: 002</p>
+                    <p style="margin: 5px 0 0 0; color: #0056b3;">System Administrator</p>
+                </div>
+
+                <!-- Member 003 -->
+                <div class="member-card" data-member-id="003">
+                    <div class="member-photo" onclick="showPopup('cv-003')" style="cursor: pointer;" title="Click to view interactive CV">
+                        <img src="images/member3.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 24 24\' fill=\'%23cccccc\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'" alt="Frank Akrasi Antwi">
+                    </div>
+                    <h3 style="margin: 5px 0; color: #001f3f;">Frank Akrasi Antwi</h3>
+                    <p style="margin: 0; color: #666; font-size: 0.9em; font-weight: bold;">ID: 003</p>
+                    <p style="margin: 5px 0 0 0; color: #0056b3;">Cyber Security Specialist</p>
+                </div>
+
+                <!-- Member 004 -->
+                <div class="member-card" data-member-id="004">
+                    <div class="member-photo" onclick="showPopup('cv-004')" style="cursor: pointer;" title="Click to view interactive CV">
+                        <img src="images/member4.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 24 24\' fill=\'%23cccccc\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'" alt="Michael Essel">
+                    </div>
+                    <h3 style="margin: 5px 0; color: #001f3f;">Michael Essel</h3>
+                    <p style="margin: 0; color: #666; font-size: 0.9em; font-weight: bold;">ID: 004</p>
+                    <p style="margin: 5px 0 0 0; color: #0056b3;">IT Consultant</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Emergency Call To Action -->
+        <section class="section-container">
+            <div class="cta-banner">
+                <h2 style="margin-top: 0; font-size: 2.2em;">Ready to Secure and Upgrade Your Network?</h2>
+                <p style="font-size: 1.1em; color: #d0e1f9; max-width: 700px; margin: 0 auto 25px auto;">Speak directly with our system administrators today to schedule an on-site infrastructure assessment or urgent technical request.</p>
+                <a href="contact.html" class="btn btn-secondary" style="font-size: 1.1em; padding: 14px 32px;">Contact Our Technical Team</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Interactive CV Modals -->
+    
+    <!-- Modal 001 -->
+    <div id="cv-001" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePopup('cv-001')">&times;</span>
+            <div class="cv-header">
+                <img class="cv-img" src="images/member1.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 24 24\' fill=\'%23cccccc\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'" alt="Profile Photo">
+                <div>
+                    <h2 class="cv-name" style="margin: 0 0 5px 0; color: #001f3f;">Ebenezer Nana Annan</h2>
+                    <h4 class="cv-role" style="color: #0056b3; margin: 0 0 5px 0;">Network Administrator & Infrastructure Lead</h4>
+                    <p class="cv-id" style="margin: 0; color: #666; font-size: 0.9em;">ID / Index: 001 | LinkedIn Verified</p>
+                </div>
+            </div>
+            <hr style="margin: 15px 0; border: none; border-top: 1px solid #eee;">
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Professional Profile</h3>
+            <div class="cv-section cv-profile-text">Accomplished Network Administrator with extensive expertise in enterprise routing, switching, firewalls, and campus-wide wireless networks. Specialized in high-availability Cisco and MikroTik infrastructure deployments.</div>
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Education & Certifications</h3>
+            <div class="cv-section cv-education-text"><strong>Master of Science in Information Technology (MSc IT)</strong><br>University of Cape Coast (UCC)<br><br><strong>Cisco Certified Network Associate (CCNA) & CCNP Security</strong></div>
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Work Experience</h3>
+            <div class="cv-section cv-experience-text"><strong>Lead Network Administrator</strong> | Chief Alltechs Ventures (Present)<br>Architected enterprise LAN/VLAN configurations and VPN connections.<br><br><strong>Senior Network Engineer</strong> | Enterprise Tech Solutions (3 Years)</div>
+        </div>
+    </div>
+
+    <!-- Modal 002 -->
+    <div id="cv-002" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePopup('cv-002')">&times;</span>
+            <div class="cv-header">
+                <img class="cv-img" src="images/member2.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 24 24\' fill=\'%23cccccc\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'" alt="Profile Photo">
+                <div>
+                    <h2 class="cv-name" style="margin: 0 0 5px 0; color: #001f3f;">Okyere-Darko Addai</h2>
+                    <h4 class="cv-role" style="color: #0056b3; margin: 0 0 5px 0;">System Administrator</h4>
+                    <p class="cv-id" style="margin: 0; color: #666; font-size: 0.9em;">ID / Index: 002 | LinkedIn Verified</p>
+                </div>
+            </div>
+            <hr style="margin: 15px 0; border: none; border-top: 1px solid #eee;">
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Professional Profile</h3>
+            <div class="cv-section cv-profile-text">Versatile System Administrator skilled in server management, Active Directory domain management, VMware/Hyper-V virtualization, and hybrid cloud migrations.</div>
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Education & Certifications</h3>
+            <div class="cv-section cv-education-text"><strong>Master of Science in Information Technology (MSc IT)</strong><br>University of Cape Coast (UCC)<br><br><strong>Microsoft Certified Solutions Expert (MCSE)</strong></div>
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Work Experience</h3>
+            <div class="cv-section cv-experience-text"><strong>System Administrator</strong> | Chief Alltechs Ventures (Present)<br><strong>Principal ICT Assistant</strong> | University of Cape Coast (4 Years)</div>
+        </div>
+    </div>
+
+    <!-- Modal 003 -->
+    <div id="cv-003" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePopup('cv-003')">&times;</span>
+            <div class="cv-header">
+                <img class="cv-img" src="images/member3.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 24 24\' fill=\'%23cccccc\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'" alt="Profile Photo">
+                <div>
+                    <h2 class="cv-name" style="margin: 0 0 5px 0; color: #001f3f;">Frank Akrasi Antwi</h2>
+                    <h4 class="cv-role" style="color: #0056b3; margin: 0 0 5px 0;">Cyber Security Specialist & Developer</h4>
+                    <p class="cv-id" style="margin: 0; color: #666; font-size: 0.9em;">ID / Index: 003 | LinkedIn Verified</p>
+                </div>
+            </div>
+            <hr style="margin: 15px 0; border: none; border-top: 1px solid #eee;">
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Professional Profile</h3>
+            <div class="cv-section cv-profile-text">Cyber Security Strategist and Software Engineer experienced in vulnerability auditing, penetration testing, SIEM log monitoring, and secure web applications.</div>
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Education & Certifications</h3>
+            <div class="cv-section cv-education-text"><strong>Master of Science in Information Technology (MSc IT)</strong><br>University of Cape Coast (UCC)<br><br><strong>Certified Ethical Hacker (CEH) & CompTIA Security+</strong></div>
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Work Experience</h3>
+            <div class="cv-section cv-experience-text"><strong>Cyber Security Specialist</strong> | Chief Alltechs Ventures (Present)<br><strong>Principal ICT Assistant (MIS Dept)</strong> | University of Cape Coast (3 Years)</div>
+        </div>
+    </div>
+
+    <!-- Modal 004 -->
+    <div id="cv-004" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePopup('cv-004')">&times;</span>
+            <div class="cv-header">
+                <img class="cv-img" src="images/member4.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 24 24\' fill=\'%23cccccc\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'" alt="Profile Photo">
+                <div>
+                    <h2 class="cv-name" style="margin: 0 0 5px 0; color: #001f3f;">Michael Essel</h2>
+                    <h4 class="cv-role" style="color: #0056b3; margin: 0 0 5px 0;">IT Consultant & Strategy Lead</h4>
+                    <p class="cv-id" style="margin: 0; color: #666; font-size: 0.9em;">ID / Index: 004 | LinkedIn Verified</p>
+                </div>
+            </div>
+            <hr style="margin: 15px 0; border: none; border-top: 1px solid #eee;">
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Professional Profile</h3>
+            <div class="cv-section cv-profile-text">Tech Strategist and IT Project Manager adept at guiding enterprises through digital transformations, IT audits, and large-scale hardware procurement.</div>
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Education & Certifications</h3>
+            <div class="cv-section cv-education-text"><strong>Master of Science in Information Technology (MSc IT)</strong><br>University of Cape Coast (UCC)<br><br><strong>ITIL v4 & PMP Certified Project Manager</strong></div>
+            <h3 style="color: #001f3f; margin-bottom: 8px;">Work Experience</h3>
+            <div class="cv-section cv-experience-text"><strong>Senior IT Consultant</strong> | Chief Alltechs Ventures (Present)<br><strong>IT Project Lead</strong> | Innovate Tech Solutions (4 Years)</div>
+        </div>
+    </div>
+
+    <!-- Sticky Footer -->
+    <footer>
+        <p>Chief Alltechs Ventures. All rights reserved.</p>
+    </footer>
+
+    <!-- Core Dynamic Scripts -->
+    <script src="js/scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Sync Navigation Auth Links
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (currentUser) {
+                document.querySelectorAll('.guest-only').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('.auth-required').forEach(el => el.classList.remove('hidden'));
+            } else {
+                document.querySelectorAll('.guest-only').forEach(el => el.classList.remove('hidden'));
+                document.querySelectorAll('.auth-required').forEach(el => el.classList.add('hidden'));
+            }
+
+            // 2. Load profiles synced from member-dashboard (Uploaded photos & edits)
+            const savedProfiles = JSON.parse(localStorage.getItem('teamProfiles')) || {};
+            ['001', '002', '003', '004'].forEach(id => {
+                const profile = savedProfiles[id];
+                if (!profile) return;
+
+                // Update Member Card on Homepage
+                const card = document.querySelector(`.member-card[data-member-id="${id}"]`);
+                if (card) {
+                    const img = card.querySelector('.member-photo img');
+                    const nameEl = card.querySelector('h3');
+                    const pElements = card.querySelectorAll('p');
+                    
+                    if (profile.photo && img) img.src = profile.photo;
+                    if (profile.name && nameEl) nameEl.textContent = profile.name;
+                    if (pElements.length >= 2) {
+                        if (profile.index) pElements[0].textContent = 'ID: ' + profile.index;
+                        if (profile.role) pElements[1].textContent = profile.role;
+                    }
+                }
+
+                // Update CV Modal
+                const modal = document.getElementById(`cv-${id}`);
+                if (modal) {
+                    const cvImg = modal.querySelector('.cv-img');
+                    const cvName = modal.querySelector('.cv-name');
+                    const cvRole = modal.querySelector('.cv-role');
+                    const cvId = modal.querySelector('.cv-id');
+                    const cvProfile = modal.querySelector('.cv-profile-text');
+                    const cvEdu = modal.querySelector('.cv-education-text');
+                    const cvExp = modal.querySelector('.cv-experience-text');
+
+                    if (profile.photo && cvImg) cvImg.src = profile.photo;
+                    if (profile.name && cvName) cvName.textContent = profile.name;
+                    if (profile.role && cvRole) cvRole.textContent = profile.role;
+                    if (profile.index && cvId) cvId.textContent = 'ID / Index: ' + profile.index + ' | LinkedIn Verified';
+                    if (profile.cvProfile && cvProfile) cvProfile.innerHTML = profile.cvProfile;
+                    if (profile.education && cvEdu) cvEdu.innerHTML = profile.education;
+                    if (profile.experience && cvExp) cvExp.innerHTML = profile.experience;
+                }
+            });
+        });
+
+        // Popup Handlers
+        function showPopup(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.style.display = 'block';
+        }
+
+        function closePopup(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.style.display = 'none';
+        }
+
+        // Close modal when clicking background overlay
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        };
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Chief Alltechs Ventures</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        html, body { height: 100%; margin: 0; padding: 0; }
+        body { display: flex; flex-direction: column; min-height: 100vh; }
+        footer { margin-top: auto; }
+        .hidden { display: none !important; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .service-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            background: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+            transition: transform 0.2s ease;
+        }
+        .service-card:hover { transform: translateY(-3px); }
+        .service-card h3 { color: #0056b3; margin-top: 0; }
+        .service-card p { line-height: 1.6; color: #444; }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">Chief Alltechs Ventures</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            
+            <li class="guest-only"><a href="login.html">Login / Register</a></li>
+            
+            <li class="auth-required hidden"><a href="admin-dashboard.html">Admin</a></li>
+            <li class="auth-required hidden"><a href="member-dashboard.html">My Profile</a></li>
+            <li class="auth-required hidden"><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero" style="padding: 60px 20px; text-align: center; background: linear-gradient(135deg, #001f3f, #0056b3); color: white;">
+        <h1>Our IT Services</h1>
+        <p>Comprehensive Solutions Tailored for Enterprise Technology</p>
+    </section>
+
+    <!-- All 6 Service Cards Restored -->
+    <div class="services-grid">
+        <div class="service-card">
+            <h3>🌐 Network Administration</h3>
+            <p>Design, deployment, and management of corporate LAN/WAN networks, routing protocols, VLAN segmentation, high-density enterprise Wi-Fi 6 access points, and secure site-to-site VPN connections.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>🖥️ System Administration</h3>
+            <p>Windows Server & Linux system setup, Active Directory domain controller management, user privilege controls, automated cloud backups, and virtualization environment monitoring.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>🛡️ Cyber Security</h3>
+            <p>Comprehensive vulnerability assessments, penetration testing, firewall rule enforcement, endpoint anti-malware protection, threat auditing, and staff security awareness training.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>💡 IT Consulting</h3>
+            <p>Strategic IT roadmapping, business technology digital transformation, infrastructure audits, software licensing advice, and budget optimization for enterprise IT procurement.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>📹 Hardware & Facility Installations</h3>
+            <p>Turnkey physical security solutions including 4K IP CCTV camera arrays, biometric fingerprint & RFID door access control systems, server rack installations, and structured network cabling.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>💻 Enterprise Hardware Sales</h3>
+            <p>Official procurement and supply of high-grade commercial laptops (Dell Latitude, HP ProBook), workstation PCs, Cisco/MikroTik switches, and custom server hardware.</p>
+        </div>
+    </div>
+
+    <!-- Sticky Footer -->
+    <footer>
+        <p>Chief Alltechs Ventures. All rights reserved.</p>
+    </footer>
+
+    <script src="js/scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (currentUser) {
+                document.querySelectorAll('.guest-only').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('.auth-required').forEach(el => el.classList.remove('hidden'));
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

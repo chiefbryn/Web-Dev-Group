@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Chief Alltechs Ventures</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        html, body { height: 100%; margin: 0; padding: 0; }
+        body { display: flex; flex-direction: column; min-height: 100vh; }
+        footer { margin-top: auto; }
+        .hidden { display: none !important; }
+
+        .dashboard-container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .dashboard-container input[type="text"], 
+        .dashboard-container textarea, 
+        .dashboard-container select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .photo-upload-box {
+            border: 2px dashed #0056b3;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #photoPreview {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #0056b3;
+            margin: 15px auto 0 auto;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">Chief Alltechs Ventures</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            
+            <li class="guest-only"><a href="login.html">Login / Register</a></li>
+            
+            <li class="auth-required hidden"><a href="admin-dashboard.html">Admin</a></li>
+            <li class="auth-required hidden"><a href="member-dashboard.html" class="active">My Profile</a></li>
+            <li class="auth-required hidden"><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <h2>Update Profile & Interactive CV</h2>
+        <p style="color: #666; font-size: 0.95em;">Select your Member ID, upload a new profile picture from your device, and edit your CV details. All updates sync instantly to the homepage cards and interactive CV popups.</p>
+        <hr style="margin: 20px 0;">
+
+        <form id="profileForm">
+            <label><strong>Select Member Profile:</strong></label>
+            <select id="memberIdSelect" onchange="loadProfileData()">
+                <option value="001">001 - Ebenezer Nana Annan (Network Administrator)</option>
+                <option value="002">002 - Okyere-Darko Addai (System Administrator)</option>
+                <option value="003">003 - Frank Akrasi Antwi (Cyber Security Specialist)</option>
+                <option value="004">004 - Michael Essel (IT Consultant)</option>
+            </select>
+
+            <!-- File Upload Input -->
+            <div class="photo-upload-box">
+                <label style="display: block; font-weight: bold; margin-bottom: 8px;">Upload Profile Picture</label>
+                <input type="file" id="profPhotoFile" accept="image/*" onchange="previewAndConvertPhoto(event)">
+                <img id="photoPreview" alt="Profile Preview">
+            </div>
+
+            <label>Full Name</label>
+            <input type="text" id="profName" required>
+
+            <label>Position / Role Title</label>
+            <input type="text" id="profRole" required>
+
+            <label>Professional Profile Summary (LinkedIn Bio)</label>
+            <textarea id="profProfile" rows="3"></textarea>
+
+            <label>Education Details</label>
+            <textarea id="profEdu" rows="3"></textarea>
+
+            <label>Work Experience & LinkedIn Highlights</label>
+            <textarea id="profExp" rows="3"></textarea>
+
+            <button type="submit" class="btn" style="width: 100%;">Save & Sync Profile across Site</button>
+        </form>
+    </div>
+
+    <!-- Sticky Footer -->
+    <footer>
+        <p>Chief Alltechs Ventures. All rights reserved.</p>
+    </footer>
+
+    <script src="js/scripts.js"></script>
+    <script>
+        let currentPhotoBase64 = '';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.querySelectorAll('.guest-only').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.auth-required').forEach(el => el.classList.remove('hidden'));
+
+            if (['001', '002', '003', '004'].includes(currentUser.id)) {
+                document.getElementById('memberIdSelect').value = currentUser.id;
+            }
+            loadProfileData();
+
+            document.getElementById('profileForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const id = document.getElementById('memberIdSelect').value;
+                const savedProfiles = JSON.parse(localStorage.getItem('teamProfiles')) || {};
+
+                savedProfiles[id] = {
+                    index: id,
+                    name: document.getElementById('profName').value,
+                    role: document.getElementById('profRole').value,
+                    photo: currentPhotoBase64 || (savedProfiles[id] ? savedProfiles[id].photo : `images/member${id.slice(-1)}.jpg`),
+                    cvProfile: document.getElementById('profProfile').value,
+                    education: document.getElementById('profEdu').value,
+                    experience: document.getElementById('profExp').value
+                };
+
+                localStorage.setItem('teamProfiles', JSON.stringify(savedProfiles));
+                alert('Profile picture and CV details successfully updated and synced across all pages!');
+            });
+        });
+
+        // Convert File Upload to Base64 String
+        function previewAndConvertPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentPhotoBase64 = e.target.result;
+                    const preview = document.getElementById('photoPreview');
+                    preview.src = currentPhotoBase64;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function loadProfileData() {
+            const id = document.getElementById('memberIdSelect').value;
+            const savedProfiles = JSON.parse(localStorage.getItem('teamProfiles')) || {};
+            const profile = savedProfiles[id];
+
+            if (profile) {
+                document.getElementById('profName').value = profile.name || '';
+                document.getElementById('profRole').value = profile.role || '';
+                document.getElementById('profProfile').value = profile.cvProfile || '';
+                document.getElementById('profEdu').value = profile.education || '';
+                document.getElementById('profExp').value = profile.experience || '';
+                
+                if (profile.photo) {
+                    currentPhotoBase64 = profile.photo;
+                    document.getElementById('photoPreview').src = profile.photo;
+                    document.getElementById('photoPreview').style.display = 'block';
+                } else {
+                    currentPhotoBase64 = '';
+                    document.getElementById('photoPreview').style.display = 'none';
+                }
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

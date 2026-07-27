@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register - Chief Alltechs Ventures</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        html, body { height: 100%; margin: 0; }
+        body { display: flex; flex-direction: column; min-height: 100vh; }
+        footer { margin-top: auto; }
+        .hidden { display: none !important; }
+
+        .auth-container {
+            max-width: 420px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            color: #666;
+        }
+        .auth-tab.active {
+            color: #0056b3;
+            border-bottom: 3px solid #0056b3;
+        }
+        .auth-container input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 16px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">Chief Alltechs Ventures</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            
+            <li class="guest-only"><a href="login.html" class="active">Login / Register</a></li>
+            
+            <li class="auth-required hidden"><a href="admin-dashboard.html">Admin</a></li>
+            <li class="auth-required hidden"><a href="member-dashboard.html">My Profile</a></li>
+            <li class="auth-required hidden"><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="loginTabBtn" onclick="switchTab('login')">Login</button>
+            <button class="auth-tab" id="registerTabBtn" onclick="switchTab('register')">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+            <label>Member ID / Username</label>
+            <input type="text" id="loginUsername" placeholder="e.g. 001 or admin" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+            <button type="submit" class="btn" style="width: 100%;">Login</button>
+        </form>
+
+        <!-- Create Account Form -->
+        <form id="registerForm" class="hidden">
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="John Doe" required>
+
+            <label>Username / ID</label>
+            <input type="text" id="regUsername" placeholder="e.g. 005 or john" required>
+
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="Create password" required>
+
+            <button type="submit" class="btn" style="width: 100%;">Create Account & Access</button>
+        </form>
+    </div>
+
+    <!-- Footer Stuck to Bottom -->
+    <footer>
+        <p>Chief Alltechs Ventures. All rights reserved.</p>
+    </footer>
+
+    <script src="js/scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (currentUser) {
+                window.location.href = 'member-dashboard.html';
+            }
+        });
+
+        function switchTab(tab) {
+            if (tab === 'login') {
+                document.getElementById('loginForm').classList.remove('hidden');
+                document.getElementById('registerForm').classList.add('hidden');
+                document.getElementById('loginTabBtn').classList.add('active');
+                document.getElementById('registerTabBtn').classList.remove('active');
+            } else {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('registerForm').classList.remove('hidden');
+                document.getElementById('loginTabBtn').classList.remove('active');
+                document.getElementById('registerTabBtn').classList.add('active');
+            }
+        }
+
+        // Handle Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const userObj = { id: username, name: username, role: username.toLowerCase() === 'admin' ? 'admin' : 'member' };
+            
+            localStorage.setItem('currentUser', JSON.stringify(userObj));
+            alert('Login successful! Admin and Profile access granted.');
+            window.location.href = 'member-dashboard.html';
+        });
+
+        // Handle Account Creation
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+
+            const newUser = { id: username, name: name, role: 'member' };
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            
+            alert('Account created successfully! Admin and Profile tabs are now unlocked.');
+            window.location.href = 'member-dashboard.html';
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

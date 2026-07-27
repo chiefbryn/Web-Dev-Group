@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Chief Alltechs Ventures</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        html, body { height: 100%; margin: 0; padding: 0; }
+        body { display: flex; flex-direction: column; min-height: 100vh; }
+        footer { margin-top: auto; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">Chief Alltechs Ventures</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            
+            <!-- Hidden when logged in -->
+            <li class="guest-only"><a href="login.html">Login / Register</a></li>
+            
+            <!-- Visible ONLY when logged in / account created -->
+            <li class="auth-required hidden"><a href="admin-dashboard.html">Admin</a></li>
+            <li class="auth-required hidden"><a href="member-dashboard.html">My Profile</a></li>
+            <li class="auth-required hidden"><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <section class="hero" style="padding: 60px 20px; text-align: center; background: linear-gradient(135deg, #001f3f, #0056b3); color: white;">
+        <h1>About Chief Alltechs Ventures</h1>
+        <p>Your Strategic Technology & Infrastructure Partner</p>
+    </section>
+
+    <!-- Main Content -->
+    <section style="max-width: 1000px; margin: 40px auto; padding: 0 20px; line-height: 1.8;">
+        <h2>Company Overview</h2>
+        <p>Chief Alltechs Ventures is a premier information technology solutions provider committed to delivering robust, scalable, and secure IT infrastructure for modern businesses. From network architecture and server administration to proactive cybersecurity defense and physical security installations, we empower organizations to operate efficiently without technological friction.</p>
+
+        <h2 style="margin-top: 30px;">Our Mission</h2>
+        <p>To provide top-tier, enterprise-grade IT solutions and ongoing support that allow our clients to maximize productivity, safeguard critical digital assets, and stay ahead in an increasingly connected global marketplace.</p>
+
+        <h2 style="margin-top: 30px;">Core Values & Philosophy</h2>
+        <ul style="margin-left: 20px; font-size: 1.05em; line-height: 2;">
+            <li><strong>Integrity & Confidentiality:</strong> Absolute commitment to data privacy, ethical cybersecurity standards, and transparent client communication.</li>
+            <li><strong>Technical Excellence:</strong> continuous training and adoption of industry best practices across Cisco, Microsoft, MikroTik, and Linux environments.</li>
+            <li><strong>Scalability:</strong> Designing IT architectures that grow effortlessly alongside your enterprise goals.</li>
+            <li><strong>Client-Centric Dedication:</strong> Delivering prompt, proactive support and tailored strategic IT consulting.</li>
+        </ul>
+    </section>
+
+    <!-- Sticky Footer -->
+    <footer>
+        <p>Chief Alltechs Ventures. All rights reserved.</p>
+    </footer>
+
+    <script src="js/scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (currentUser) {
+                document.querySelectorAll('.guest-only').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('.auth-required').forEach(el => el.classList.remove('hidden'));
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

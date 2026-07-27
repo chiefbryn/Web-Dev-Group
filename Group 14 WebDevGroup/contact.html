@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Chief Alltechs Ventures</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        html, body { height: 100%; margin: 0; padding: 0; }
+        body { display: flex; flex-direction: column; min-height: 100vh; }
+        footer { margin-top: auto; }
+        .hidden { display: none !important; }
+
+        .contact-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+        @media (max-width: 768px) {
+            .contact-container { grid-template-columns: 1fr; }
+        }
+        .contact-info { background: #f8f9fa; padding: 25px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .contact-info p { line-height: 1.7; color: #333; }
+        .contact-form { background: #fff; padding: 25px; border-radius: 8px; border: 1px solid #e0e0e0; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0 16px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">Chief Alltechs Ventures</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+            
+            <li class="guest-only"><a href="login.html">Login / Register</a></li>
+            
+            <li class="auth-required hidden"><a href="admin-dashboard.html">Admin</a></li>
+            <li class="auth-required hidden"><a href="member-dashboard.html">My Profile</a></li>
+            <li class="auth-required hidden"><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <section class="hero" style="padding: 60px 20px; text-align: center; background: linear-gradient(135deg, #001f3f, #0056b3); color: white;">
+        <h1>Contact Us</h1>
+        <p>Get in Touch with Our Systems & Network Consultants</p>
+    </section>
+
+    <!-- Restored Contact Info & Form -->
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>Reach Out To Us</h2>
+            <p><strong>Headquarters:</strong> Chief Alltechs Ventures Complex, Cape Coast / Accra, Ghana</p>
+            <p><strong>Email Address:</strong> info@chiefalltechs.com</p>
+            <p><strong>Support Line:</strong> +233 (0) 50 000 0000</p>
+            <p><strong>Operating Hours:</strong> Monday - Friday: 8:00 AM - 5:00 PM</p>
+            <hr style="margin: 20px 0; border: none; border-top: 1px solid #ddd;">
+            <p>Need immediate technical emergency response or a direct hardware inquiry? Fill out the contact form and our lead administrator on duty will reach back within 24 hours.</p>
+        </div>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for reaching out! A Chief Alltechs representative will respond shortly.'); this.reset();">
+            <h2 style="margin-top: 0;">Send Us a Message</h2>
+            
+            <label>Full Name</label>
+            <input type="text" placeholder="e.g. Samuel Mensah" required>
+
+            <label>Email Address</label>
+            <input type="email" placeholder="e.g. samuel@example.com" required>
+
+            <label>Subject</label>
+            <input type="text" placeholder="e.g. Network Consultation Request">
+
+            <label>Message</label>
+            <textarea rows="5" placeholder="Describe your request or required system setup..." required></textarea>
+
+            <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+        </form>
+    </div>
+
+    <!-- Sticky Footer -->
+    <footer>
+        <p>Chief Alltechs Ventures. All rights reserved.</p>
+    </footer>
+
+    <script src="js/scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (currentUser) {
+                document.querySelectorAll('.guest-only').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('.auth-required').forEach(el => el.classList.remove('hidden'));
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
